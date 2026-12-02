@@ -11,187 +11,150 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg1:#0b1230; --bg2:#1b1d52; --bg3:#3b1b54; --ink:#f5f6ff; --muted:#b9c0e3; --line:rgba(255,255,255,.18);
-  --paper:#fffaf0; --paper-ink:#2b2433; --red:#e63946; --red2:#ff6b6b; --gold:#ffc94d; --green:#1f9d55;
-  --hand:Caveat,"Segoe Print","Comic Sans MS",cursive;
+  --bg1:#0b1230; --bg2:#1b1d52; --bg3:#3b1b54; --ink:#f3f8ff; --muted:#bcd0e6; --line:rgba(255,255,255,.18);
+  --paper:#fffaf0; --paper-ink:#2b2433; --red:#e63946; --gold:#ffc94d; --green:#1f9d55; --green2:#3ee08f;
+  --title:Rubik,system-ui,sans-serif; --hand:Caveat,"Segoe Print","Comic Sans MS",cursive;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg2);overflow-x:clip}
 body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:16px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  background:linear-gradient(170deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+  background:linear-gradient(180deg,var(--bg1),var(--bg2) 55%,var(--bg3));
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.hidden{display:none!important}
-.page{max-width:640px;margin:0 auto;padding:24px 16px 48px}
-h1{margin:0;font-weight:900;font-size:clamp(1.8rem,8vw,2.4rem);line-height:1.05}
-h1 span{color:var(--gold)}
-.muted{color:var(--muted)}
-
-/* вход */
-.gate{max-width:380px;margin:12vh auto 0;text-align:center}
-.gate img{width:150px;height:auto;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff);
+.page{max-width:640px;margin:0 auto;padding:22px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:58px;height:auto;flex:none;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 10px rgba(0,0,0,.35));
   -webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-.gate h1{margin:6px 0 4px}
-.gate p{margin:0 0 18px}
-.pw{display:flex;gap:8px}
-.pw input{flex:1;min-width:0;padding:14px;font:inherit;font-size:16px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);outline:none}
-.pw input:focus{border-color:var(--gold)}
-.btn{padding:14px 18px;border:0;border-radius:12px;cursor:pointer;font:800 1rem Rubik,system-ui,sans-serif;color:#fff;
-  background:linear-gradient(90deg,var(--red),var(--red2));box-shadow:0 5px 0 #a8202c}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a8202c}
-.btn:disabled{opacity:.7}
-.error{min-height:1.4em;margin:12px 0 0;color:#ff9aa5;font-weight:600}
-.shake{animation:shake .35s}
-@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-
-/* мешок */
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
-.tools{display:flex;gap:8px;flex:none}
-.ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:20px;cursor:pointer}
+h1{margin:0;font-family:var(--title);font-weight:900;font-size:clamp(1.6rem,7.4vw,2.3rem);line-height:1.05}
+h1 span{color:var(--gold)}
+.ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:20px;cursor:pointer}
+.ic.spin span{display:inline-block;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.upd{margin:0 0 14px;color:var(--muted);font-size:.82rem}
+.upd .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green2);margin-right:6px;box-shadow:0 0 8px var(--green2);vertical-align:1px}
+.upd.off .dot{background:#d9a441;box-shadow:0 0 8px #d9a441}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
 .stat{padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid var(--line);text-align:center}
 .stat b{display:block;font-size:1.5rem;font-weight:900;line-height:1.1}
 .stat small{color:var(--muted);font-size:.78rem}
 .filters{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
 .filters input{flex:1 1 180px;min-width:0;padding:11px 12px;font:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);outline:none}
+.filters input:focus{border-color:var(--gold)}
 .seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{padding:10px 12px;border:0;background:transparent;color:var(--muted);font:600 .9rem Rubik,sans-serif;cursor:pointer}
+.seg button{padding:10px 12px;border:0;background:transparent;color:var(--muted);font:700 .9rem Rubik,sans-serif;cursor:pointer}
 .seg button.on{background:var(--gold);color:#2a1600}
 
 .list{display:grid;gap:12px}
 .card{position:relative;color:var(--paper-ink);background:var(--paper);border-radius:16px;padding:14px 14px 12px 16px;
-  box-shadow:0 10px 24px rgba(0,0,0,.3);border-left:6px solid var(--red);animation:in .45s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i) * 40ms)}
+  box-shadow:0 10px 24px rgba(0,0,0,.3);border-left:6px solid var(--red)}
+.card.new{animation:in .45s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i) * 40ms)}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 .card.done{border-left-color:var(--green);background:#f1fbf4}
 .card .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.card .who{font-weight:800;font-size:1.05rem;overflow-wrap:anywhere}
+.card .who{font-weight:900;font-size:1.05rem;overflow-wrap:anywhere}
 .card .no{flex:none;color:#8a8070;font-size:.8rem;font-variant-numeric:tabular-nums}
-.card .gift{font-family:var(--hand);font-size:1.6rem;line-height:1.1;margin:4px 0 8px;overflow-wrap:anywhere}
+.card .gift{font-family:var(--hand);font-size:1.6rem;line-height:1.15;margin:4px 0 8px;overflow-wrap:anywhere}
 .card.done .gift{text-decoration:line-through;text-decoration-thickness:2px;color:#6b8a73}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:8px 12px;border-radius:999px;font:600 .9rem Rubik,sans-serif;
+.chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:8px 12px;border-radius:999px;font:700 .9rem Rubik,sans-serif;
   text-decoration:none;border:1px solid #e3d8c3;background:#fff;color:#2f6fd6;cursor:pointer;overflow-wrap:anywhere;text-align:left}
 .chip.art{color:#5b4a2e}
-.tick{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:2px solid #d9cdb6;background:#fff;
-  font:700 .9rem Rubik,sans-serif;color:#5d5568;cursor:pointer}
+.tick{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:2px solid #dcd0bc;background:#fff;
+  font:800 .9rem Rubik,sans-serif;color:#5d5568;cursor:pointer}
 .card.done .tick{border-color:var(--green);background:var(--green);color:#fff}
 .when{font-size:.78rem;color:#8a8070;margin-top:8px}
 .empty{text-align:center;padding:40px 10px}
 .empty div{font-size:3rem}
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:30;padding:10px 18px;border-radius:999px;background:#fff;color:#18203d;font-weight:700;transition:.3s;pointer-events:none}
+.muted{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:30;padding:10px 18px;border-radius:999px;background:#fff;color:#18203d;font-weight:800;transition:.3s;pointer-events:none}
 .toast.show{transform:translate(-50%,0);opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="page">
+  <div class="top">
+    <div class="brand">
+      <img src="cat.webp" width="439" height="520" alt="">
+      <h1>Мешок <span>Деда Мороза</span></h1>
+    </div>
+    <button class="ic" id="reload" type="button" aria-label="Обновить" title="Обновить"><span>🔄</span></button>
+  </div>
+  <p class="upd" id="upd"><span class="dot"></span><span id="updText">загружаю письма…</span></p>
 
-  <section class="gate" id="gate">
-    <img src="cat.webp" width="439" height="520" alt="">
-    <h1>Мешок <span>Деда Мороза</span></h1>
-    <p class="muted">Только для Деда Мороза 🔐</p>
-    <form class="pw" id="pwForm">
-      <input id="pw" type="password" autocomplete="current-password" placeholder="Пароль" aria-label="Пароль">
-      <button class="btn" id="enter" type="submit">Открыть</button>
-    </form>
-    <p class="error" id="gateErr" role="alert"></p>
-  </section>
-
-  <section class="hidden" id="bag">
-    <div class="top">
-      <h1>Мешок <span>Деда Мороза</span> 🎅</h1>
-      <div class="tools">
-        <button class="ic" id="reload" type="button" aria-label="Обновить" title="Обновить">🔄</button>
-        <button class="ic" id="logout" type="button" aria-label="Выйти" title="Выйти">🚪</button>
-      </div>
+  <div class="stats">
+    <div class="stat"><b id="sAll">0</b><small>писем</small></div>
+    <div class="stat"><b id="sPeople">0</b><small>человек</small></div>
+    <div class="stat"><b id="sDone">0</b><small>куплено</small></div>
+  </div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Поиск по имени или подарку" aria-label="Поиск">
+    <div class="seg" role="group" aria-label="Фильтр">
+      <button type="button" class="on" data-f="all">Все</button>
+      <button type="button" data-f="todo">Купить</button>
+      <button type="button" data-f="done">Куплено</button>
     </div>
-    <div class="stats">
-      <div class="stat"><b id="sAll">0</b><small>писем</small></div>
-      <div class="stat"><b id="sPeople">0</b><small>человек</small></div>
-      <div class="stat"><b id="sDone">0</b><small>куплено</small></div>
-    </div>
-    <div class="filters">
-      <input id="q" type="search" placeholder="Поиск по имени или подарку" aria-label="Поиск">
-      <div class="seg" role="group" aria-label="Фильтр">
-        <button type="button" class="on" data-f="all">Все</button>
-        <button type="button" data-f="todo">Купить</button>
-        <button type="button" data-f="done">Куплено</button>
-      </div>
-    </div>
-    <div class="list" id="list"></div>
-  </section>
+  </div>
+  <div class="list" id="list"></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 "use strict";
 const CFG = {
-  SUPABASE_URL: "https://ofbnlydzpmeigphdyykd.supabase.co",
-  SUPABASE_KEY: "sb_publishable_bpH3MKx3i8k19R3PIYqmfQ_tTuwfbKc"
+  SUPABASE_URL: "https://fghchtwgzurbuwyridje.supabase.co",
+  SUPABASE_KEY: "sb_publishable_HhRZQ6Bumr6PAsGKNdJRHg_ffZVKq0l",
+  REFRESH_SEC: 30            // как часто письма обновляются сами
 };
 const $ = s => document.querySelector(s);
-const ss = {
-  get(){ try{ return sessionStorage.getItem("santa") || ""; }catch(e){ return ""; } },
-  set(v){ try{ v ? sessionStorage.setItem("santa", v) : sessionStorage.removeItem("santa"); }catch(e){} }
-};
-let password = ss.get(), items = [], filter = "all";
+let items = [], filter = "all", seen = new Set(), first = true, busy = false;
 
 async function rpc(fn, body){
   const headers = { "Content-Type":"application/json", "apikey":CFG.SUPABASE_KEY };
   if(CFG.SUPABASE_KEY.startsWith("eyJ")) headers.Authorization = "Bearer " + CFG.SUPABASE_KEY;
-  const r = await fetch(CFG.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/rpc/" + fn, { method:"POST", headers, body:JSON.stringify(body) });
+  const r = await fetch(CFG.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/rpc/" + fn, { method:"POST", headers, body:JSON.stringify(body || {}) });
   let j = null; try{ j = await r.json(); }catch(e){}
   if(!r.ok) throw new Error((j && j.message) || ("HTTP " + r.status));
   return j;
 }
-const ERR = {
-  BAD_PASSWORD:"Неверный пароль 😾",
-  TOO_MANY:"Слишком много попыток. Кот ушёл спать на 10 минут 😴",
-  net:"Нет связи с почтой. Проверь интернет 🦌"
-};
-function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1700); }
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 1800); }
+const hhmm = () => new Date().toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"});
 
-async function load(silent){
-  try{
-    const r = await rpc("santa_list", { p_password: password });
-    if(r && r.error){ throw Object.assign(new Error(r.error), { code:r.error }); }
-    items = (r && r.items) || [];
-    $("#gate").classList.add("hidden"); $("#bag").classList.remove("hidden");
-    render();
-    if(silent) toast("Обновлено 🔄");
-    return true;
-  }catch(e){
-    const code = e.code || "";
-    if(code === "BAD_PASSWORD" || code === "TOO_MANY"){ ss.set(""); password = ""; showGate(ERR[code]); }
-    else if(!$("#bag").classList.contains("hidden")) toast(ERR.net);
-    else showGate(ERR.net);
-    return false;
+async function load(manual){
+  if(!CFG.SUPABASE_URL || !CFG.SUPABASE_KEY){
+    $("#upd").classList.add("off"); $("#updText").textContent = "почта не настроена: впишите адрес и ключ Supabase в meshok.html"; return;
   }
-}
-function showGate(msg){
-  $("#bag").classList.add("hidden"); $("#gate").classList.remove("hidden");
-  const e = $("#gateErr"); e.textContent = msg || "";
-  if(msg){ const f = $("#pwForm"); f.classList.remove("shake"); f.offsetHeight; f.classList.add("shake"); }
+  if(busy) return; busy = true;
+  const b = $("#reload"); b.classList.add("spin");
+  try{
+    const r = await rpc("santa_list");
+    items = (r && r.items) || [];
+    const fresh = first ? 0 : items.filter(w => !seen.has(w.no)).length;
+    render(first);
+    items.forEach(w => seen.add(w.no));
+    $("#upd").classList.remove("off");
+    $("#updText").textContent = "обновлено в " + hhmm() + " · само обновляется каждые " + CFG.REFRESH_SEC + " сек";
+    if(fresh > 0) toast("📬 Новых писем: " + fresh);
+    else if(manual) toast("Обновлено 🔄");
+    first = false;
+  }catch(e){
+    $("#upd").classList.add("off");
+    $("#updText").textContent = "нет связи с почтой, попробую ещё раз 🦌";
+    if(manual) toast("Нет связи. Проверь интернет 🦌");
+  }finally{ busy = false; b.classList.remove("spin"); }
 }
 
-$("#pwForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  const v = $("#pw").value; if(!v){ $("#pw").focus(); return; }
-  password = v; $("#enter").disabled = true; $("#gateErr").textContent = "";
-  if(await load()) ss.set(password);
-  $("#enter").disabled = false; $("#pw").value = "";
-});
 $("#reload").addEventListener("click", () => load(true));
-$("#logout").addEventListener("click", () => { ss.set(""); password = ""; items = []; $("#list").innerHTML = ""; showGate(""); });
-$("#q").addEventListener("input", render);
+$("#q").addEventListener("input", () => render(false));
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b));
-  filter = b.dataset.f; render();
+  filter = b.dataset.f; render(false);
 }));
 
 function el(tag, cls, text){ const n = document.createElement(tag); if(cls) n.className = cls; if(text != null) n.textContent = text; return n; }
 const norm = s => (s || "").toLowerCase().replace(/ё/g, "е");
 
-function render(){
+function render(animateAll){
   const q = norm($("#q").value.trim());
   $("#sAll").textContent = items.length;
   $("#sPeople").textContent = new Set(items.map(w => norm(w.surname + " " + w.name))).size;
@@ -206,7 +169,8 @@ function render(){
     list.appendChild(e); return;
   }
   shown.forEach((w, i) => {
-    const c = el("article", "card" + (w.done ? " done" : "")); c.style.setProperty("--i", Math.min(i, 12));
+    const isNew = animateAll || !seen.has(w.no);
+    const c = el("article", "card" + (w.done ? " done" : "") + (isNew ? " new" : "")); c.style.setProperty("--i", Math.min(i, 12));
     const h = el("div", "head"); h.appendChild(el("span", "who", w.surname + " " + w.name)); h.appendChild(el("span", "no", "№ " + String(w.no).padStart(4, "0")));
     c.appendChild(h);
     c.appendChild(el("div", "gift", w.gift));
@@ -225,10 +189,9 @@ function render(){
     t.addEventListener("click", async () => {
       t.disabled = true;
       try{
-        const r = await rpc("santa_mark", { p_password: password, p_no: w.no, p_done: !w.done });
-        if(r && r.error){ if(r.error === "BAD_PASSWORD" || r.error === "TOO_MANY"){ ss.set(""); password = ""; showGate(ERR[r.error]); } return; }
-        w.done = !w.done; render(); toast(w.done ? "Отмечено как куплено ✓" : "Снова в списке покупок");
-      }catch(e){ toast(ERR.net); }
+        await rpc("santa_mark", { p_no: w.no, p_done: !w.done });
+        w.done = !w.done; render(false); toast(w.done ? "Отмечено как куплено ✓" : "Снова в списке покупок");
+      }catch(e){ toast("Нет связи. Проверь интернет 🦌"); }
       finally{ t.disabled = false; }
     });
     row.appendChild(t);
@@ -238,7 +201,9 @@ function render(){
   });
 }
 
-if(password) load(); else $("#pw").focus();
+load(false);
+setInterval(() => { if(!document.hidden) load(false); }, CFG.REFRESH_SEC * 1000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) load(false); });
 </script>
 </body>
 </html>
